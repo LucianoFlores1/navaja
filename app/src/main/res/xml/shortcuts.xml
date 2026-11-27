@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- "Ok Google, agendá un turno con Luciano para mañana a las 3" (en teléfonos con Google Assistant) -->
+    <capability
+        android:name="custom.actions.intent.AGENDAR_TURNO"
+        app:queryPatterns="@array/consultas_turno">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.navaja.turnos"
+            android:targetClass="com.navaja.turnos.MainActivity">
+            <parameter
+                android:name="cliente"
+                android:key="cliente"
+                android:mimeType="https://schema.org/Text" />
+            <parameter
+                android:name="fecha"
+                android:key="fecha"
+                android:mimeType="https://schema.org/Date" />
+            <parameter
+                android:name="hora"
+                android:key="hora"
+                android:mimeType="https://schema.org/Time" />
+        </intent>
+    </capability>
+
+    <!-- Mantener apretado el ícono -->
+    <shortcut
+        android:shortcutId="voz"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_voz"
+        android:shortcutShortLabel="@string/sc_voz"
+        android:shortcutLongLabel="@string/sc_voz_largo">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="navaja://turno?voz=1"
+            android:targetPackage="com.navaja.turnos"
+            android:targetClass="com.navaja.turnos.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="nuevo"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_nuevo"
+        android:shortcutShortLabel="@string/sc_nuevo"
+        android:shortcutLongLabel="@string/sc_nuevo_largo">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="navaja://turno?nuevo=1"
+            android:targetPackage="com.navaja.turnos"
+            android:targetClass="com.navaja.turnos.MainActivity" />
+    </shortcut>
+</shortcuts>

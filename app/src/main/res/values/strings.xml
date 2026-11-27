@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Navaja</string>
+    <string name="alias_voz">Turno por voz</string>
+    <string name="sc_nuevo">Nuevo turno</string>
+    <string name="sc_nuevo_largo">Agendar un turno nuevo</string>
+    <string name="sc_voz">Por voz</string>
+    <string name="sc_voz_largo">Agendar un turno hablando</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Frases que Google Assistant reconoce para la acción de la app (App Actions, intent personalizado). -->
+    <string-array name="consultas_turno">
+        <item>agenda un turno con $cliente para $fecha a las $hora</item>
+        <item>agendá un turno con $cliente para $fecha a las $hora</item>
+        <item>agenda una cita con $cliente para $fecha a las $hora</item>
+        <item>agenda un turno con $cliente a las $hora de $fecha</item>
+        <item>agenda una cita con $cliente para las $hora de $fecha</item>
+        <item>agenda un turno con $cliente para las $hora de $fecha</item>
+        <item>anotá a $cliente $fecha a las $hora</item>
+        <item>nuevo turno con $cliente $fecha a las $hora</item>
+        <item>turno con $cliente $fecha a las $hora</item>
+        <item>agenda un turno con $cliente a las $hora</item>
+        <item>agenda un turno con $cliente</item>
+    </string-array>
+</resources>
