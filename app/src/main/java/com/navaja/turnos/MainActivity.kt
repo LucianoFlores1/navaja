@@ -60,7 +60,7 @@ class MainActivity : ComponentActivity() {
         procesar(Interprete.interpretar(mejor), confirmarConVoz = true)
     }
 
-    private val permisoNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private val permisos = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -68,9 +68,12 @@ class MainActivity : ComponentActivity() {
         Agenda.iniciar(this)
         if (savedInstanceState == null) pendiente = intent
 
-        if (Build.VERSION.SDK_INT >= 33 &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) permisoNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+        // Pedimos todo la primera vez con el teléfono desbloqueado, así el dictado en la pantalla bloqueada ya funciona.
+        val faltan = buildList {
+            if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+            add(Manifest.permission.RECORD_AUDIO)
+        }.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
+        if (faltan.isNotEmpty()) permisos.launch(faltan.toTypedArray())
 
         setContent {
             TemaNavaja {
@@ -100,6 +103,11 @@ class MainActivity : ComponentActivity() {
     }
 
     fun escuchar() {
+        startActivity(Intent(this, DictadoActivity::class.java))
+    }
+
+    /** Dictado con la ventana del reconocedor del sistema (respaldo). */
+    fun escucharConSistema() {
         val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-AR")

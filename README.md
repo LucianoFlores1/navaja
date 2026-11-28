@@ -39,7 +39,7 @@ El intérprete de frases está escrito a mano y corre en el teléfono (`voz/Inte
 1. **Micrófono de la app** — usa el reconocedor de voz del teléfono en modo sin conexión.
 2. **Ícono "Turno por voz"** — la app instala un segundo ícono que abre directamente escuchando. Decí **"Ok Google, abrí Turno por voz"** y después dictá el turno.
 3. **Mantener apretado el ícono de Navaja → "Por voz"**.
-4. **Ajustes rápidos** (bajando la cortina): agregá el botón "Turno por voz".
+4. **Ajustes rápidos** (bajando la cortina): agregá el botón "Turno por voz". **Funciona con el teléfono bloqueado**: la pantalla de dictado se abre encima del bloqueo y solo muestra el turno recién dictado (con *Deshacer*), nunca la agenda. Si falta un dato, la app lo pregunta en voz alta y vuelve a escuchar.
 5. **App Actions de Google Assistant** — `res/xml/shortcuts.xml` declara la acción `AGENDAR_TURNO` con frases en español ("Ok Google, agendá un turno con Luciano para mañana a las 3 en Navaja"). Google la activa solo para apps publicadas en Play Store (alcanza con una prueba interna) y solo en teléfonos que todavía tienen Google Assistant.
 6. **Deep link** `navaja://turno?q=Luciano mañana a las 3`, o compartir un texto a Navaja: sirve para Rutinas, Tasker, etc.
 

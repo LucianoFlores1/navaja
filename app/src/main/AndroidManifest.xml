@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Dictado de turnos: el reconocimiento se hace en el teléfono -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Alarmas exactas: una agenda de turnos es una app de calendario. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
@@ -64,18 +66,29 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Pantalla de dictado: se abre encima del bloqueo y solo muestra el turno recién dictado -->
+        <activity
+            android:name=".DictadoActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.navaja.turnos.dictado"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.Navaja"
+            tools:targetApi="27" />
+
         <!-- Segundo ícono "Turno por voz": se abre escuchando. "Ok Google, abrí Turno por voz" -->
         <activity-alias
             android:name=".TurnoPorVoz"
             android:exported="true"
             android:icon="@mipmap/ic_voz"
             android:label="@string/alias_voz"
-            android:targetActivity=".MainActivity">
+            android:targetActivity=".DictadoActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="navaja.voz" android:value="true" />
         </activity-alias>
 
         <receiver

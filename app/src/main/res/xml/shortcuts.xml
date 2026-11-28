@@ -34,9 +34,8 @@
         android:shortcutLongLabel="@string/sc_voz_largo">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="navaja://turno?voz=1"
             android:targetPackage="com.navaja.turnos"
-            android:targetClass="com.navaja.turnos.MainActivity" />
+            android:targetClass="com.navaja.turnos.DictadoActivity" />
     </shortcut>
 
     <shortcut

@@ -483,6 +483,7 @@ fun HojaAjustes(acc: Acciones, onCerrar: () -> Unit) {
                     "• Mantené apretado el ícono de Navaja → “Por voz”.\n" +
                     "• En Ajustes rápidos (bajando la cortina) agregá el botón “Turno por voz”.\n" +
                     "• “Ok Google, abrí Turno por voz” abre la app ya escuchando.\n" +
+                    "• Con el teléfono bloqueado: el botón de la cortina abre el dictado sin desbloquear. Solo se ve el turno que dictaste, nunca la agenda.\n" +
                     "• En teléfonos que todavía tienen Google Assistant: “Ok Google, agendá un turno con Luciano para mañana a las 3 en Navaja”.",
                 style = T.Chico.copy(fontSize = 14.sp, lineHeight = 21.sp),
             )

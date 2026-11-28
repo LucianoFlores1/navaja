@@ -296,9 +296,9 @@ class ArranqueReceiver : BroadcastReceiver() {
 class TileVoz : TileService() {
     override fun onClick() {
         super.onClick()
-        val i = Intent(this, MainActivity::class.java)
-            .setData(android.net.Uri.parse("navaja://turno?voz=1"))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        // La pantalla de dictado se muestra encima del bloqueo: no hace falta desbloquear.
+        val i = Intent(this, com.navaja.turnos.DictadoActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (Build.VERSION.SDK_INT >= 34) {
             val p = PendingIntent.getActivity(this, 99, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             startActivityAndCollapse(p)
